@@ -133,8 +133,8 @@ h3{font-size:18px;margin:22px 0 6px}
   <div class="grid">
     <form class="ctrl" onsubmit="return false">
       <h2>Corporate Tax estimate</h2>
-      <div><label for="ct-ti">Taxable income (AED)</label><input id="ct-ti" type="text" inputmode="decimal" value="1000000" autocomplete="off"></div>
-      <div><label for="ct-rev">Revenue for the period (AED)</label><input id="ct-rev" type="text" inputmode="decimal" value="2500000" autocomplete="off"></div>
+      <div><label for="ct-rev">Total revenue for the year (AED)</label><input id="ct-rev" type="text" inputmode="decimal" value="2500000" autocomplete="off"></div>
+      <div><label for="ct-ti">Taxable income, i.e. profit after tax adjustments (AED)</label><input id="ct-ti" type="text" inputmode="decimal" value="1000000" autocomplete="off"></div>
       <div><label for="ct-end">Tax period ends in</label><select id="ct-end"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option></select></div>
       <div>
         <label style="margin-top:4px">Does any of these apply? (most small businesses: no)</label>
@@ -243,7 +243,6 @@ on(['amt','cat','m-ex','m-in'], vat); on(['trn'], trn);
 /* Corporate tax */
 const T = 37500000, SBR_REV = 300000000;
 function ct(){ const ti = toFils($('ct-ti').value), rev = toFils($('ct-rev').value), end = $('ct-end').value, note = [];
-  if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = 'Enter taxable income.'; return; }
   const why = [];
   if (rev === null) why.push('enter your revenue to check Small Business Relief');
   else if (rev > SBR_REV) why.push('revenue is above AED 3,000,000');
@@ -251,9 +250,10 @@ function ct(){ const ti = toFils($('ct-ti').value), rev = toFils($('ct-rev').val
   if (Number(end) > 2029) why.push('it only covers tax periods ending by 31 December 2029');
   if ($('ct-fz').checked) why.push('Qualifying Free Zone Persons cannot use it');
   if ($('ct-mne').checked) why.push('large multinational group members cannot use it');
-  if (!why.length){ $('ct-zero').textContent = fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
+  if (!why.length){ $('ct-zero').textContent = ti === null ? '—' : fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
     $('ct-note').textContent = 'Revenue is AED 3 million or less, so Small Business Relief means no Corporate Tax. Tick it in your Corporate Tax return; you still need to register and file.'; return; }
   note.push('Small Business Relief does not apply: ' + why.join('; ') + '.');
+  if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = note.join(' ') + ' Enter taxable income to work out the tax.'; return; }
   const nine = Math.max(0, ti - T), zero = ti - nine, tax = div(nine*9, 100);
   $('ct-zero').textContent = fmt(zero); $('ct-nine').textContent = fmt(nine); $('ct-tax').textContent = fmt(tax);
   $('ct-note').textContent = note.join(' ') || (nine ? '' : 'Below AED 375,000: no tax due.'); }
