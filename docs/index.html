@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iSAB tax tools</title>
-<meta name="claude:search" content="Free, open-source UAE tax tools from iSAB, an accounting firm in Dubai. Four tabs: a VAT calculator, a Corporate Tax estimator with Small Business Relief, a tax invoice checklist with e-invoicing deadlines, and an AML customer risk-scoring tool. Navy and bronze branded page, like a set of online tax calculators.">
+<title>UAE tax tools – iSAB</title>
+<meta name="claude:search" content="Free, open-source UAE tax tools from iSAB, an accounting firm in Dubai. Three tabs: a VAT calculator, a Corporate Tax estimator with Small Business Relief, and a tax invoice checklist with e-invoicing deadlines. Navy and bronze branded page, like a set of online tax calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,8 +20,12 @@ input,select{width:100%;font:16px Inter,Arial,sans-serif;color:var(--ink);backgr
 input:focus,select:focus,button:focus-visible,a:focus-visible,.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 a{color:var(--acc)}
+/* when embedded in isab.ae: hide our own header bar, intro and footer */
+.embedded .bar,.embedded .intro,.embedded footer{display:none}
+.embedded .hero{padding-top:12px;border-radius:14px 14px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
 </head>
 <body>
 
@@ -54,13 +58,12 @@ a{color:var(--acc)}
     <div class="intro">
       <span class="tag">Free and open source</span>
       <h1>UAE tax tools</h1>
-      <p>Quick answers on VAT, Corporate Tax, invoices and AML customer risk.</p>
+      <p>Quick answers on VAT, Corporate Tax and tax invoices.</p>
     </div>
     <nav class="tabs" aria-label="Tools">
       <a href="#vat">VAT</a>
       <a href="#corporate-tax">Corporate Tax</a>
       <a href="#invoice">Tax invoice</a>
-      <a href="#aml">AML risk</a>
     </nav>
   </div>
 </header>
@@ -182,31 +185,6 @@ h3{font-size:18px;margin:22px 0 6px}
   </div>
 </section>
 
-<!-- AML -->
-<section class="tool" id="t-aml" hidden>
-  <div class="grid">
-    <form class="ctrl" onsubmit="return false" id="aml-form">
-      <h2>AML customer risk score</h2>
-      <p style="margin:0">For accountants, brokers, dealers and corporate service providers. Answer for one customer.</p>
-      <div id="aml-q"></div>
-      <div>
-        <label class="chk"><input type="checkbox" id="aml-pep"> Customer or owner is a politically exposed person</label>
-        <label class="chk"><input type="checkbox" id="aml-san"> Confirmed sanctions match</label>
-      </div>
-    </form>
-    <div>
-      <div class="out" aria-live="polite" style="padding-top:18px">
-        <span class="badge" id="aml-level"></span>
-        <div class="meter" aria-hidden="true"><i id="aml-bar"></i></div>
-        <p class="note" id="aml-score"></p>
-        <h3>What to do</h3>
-        <p id="aml-action" style="color:var(--ink)"></p>
-        <ul class="list" id="aml-why"></ul>
-      </div>
-      <p class="note">An illustrative model: adapt the factors and weights to your own business-wide risk assessment and your supervisor's guidance. It does not screen names; run sanctions and PEP screening separately. Score 0–5 Low, 6–11 Medium, 12+ High.</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <style>
@@ -221,11 +199,11 @@ footer a{color:#f1c79b}
   <div class="wrap">
     <div>
       <b>Look beyond your company's numbers.</b>
-      <p>iSAB is an accounting, bookkeeping, VAT, corporate tax and advisory firm for UAE businesses. Need help with a return, registration, e-invoicing or AML compliance? Talk to us.</p>
+      <p>iSAB is an accounting, bookkeeping, VAT, corporate tax and advisory firm for UAE businesses. Need help with a return, registration or e-invoicing? Talk to us.</p>
       <p>Calculations and checklists only, not tax or legal advice. Open source under the MIT licence.</p>
     </div>
     <div>
-      <p><a href="https://isab.ae">isab.ae</a></p>
+      <p><a href="https://isab.ae">isab.ae</a> · <a href="aml.html">UAE AML tools</a></p>
       <p>info@isab.ae</p>
       <p>+971 4 409 6813 · WhatsApp +971 50 205 8777</p>
       <p>Level 21, Al Habtoor Business Tower, Dubai Marina, Dubai, UAE</p>
@@ -244,7 +222,7 @@ const fmt = f => (f/100).toLocaleString('en-US',{minimumFractionDigits:2,maximum
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* tabs */
-const TABS = ['vat','corporate-tax','invoice','aml'];
+const TABS = ['vat','corporate-tax','invoice'];
 function route(){ const h = location.hash.slice(1), cur = TABS.includes(h) ? h : 'vat';
   TABS.forEach(t => { $('t-'+t).hidden = t !== cur; });
   document.querySelectorAll('.tabs a').forEach(a => { if (a.hash === '#'+cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
@@ -304,35 +282,11 @@ function ei(){ const rev = toFils($('ei-rev').value), gov = $('ei-gov').checked;
   $('ei-steps').innerHTML = P.map(([n,a,g],i) => `<div class="${i===me?'me':''}"><span>${n}${i===me?' · you':''}<br><small>Appoint ASP by ${a}</small></span><b>Go live ${g}</b></div>`).join(''); }
 on(['ei-rev','ei-gov'], ei);
 
-/* AML */
-const Q = [
- ['customer_type','Customer type',[['Individual',0],['Company',1],['Complex structure (layers, nominees)',3],['Trust or foundation',3]]],
- ['ownership_clear','Beneficial owners identified?',[['Yes, fully',0],['Partly',2],['No',4]]],
- ['country','Country risk',[['UAE or low risk',0],['Medium risk',2],['FATF increased monitoring (grey list)',3],['FATF call for action (black list)',5]]],
- ['sector','Customer\'s business',[['Standard risk',0],['Higher risk (cash-heavy, real estate, gold, virtual assets)',3]]],
- ['cash_use','Use of cash',[['None',0],['Some',2],['Mostly cash',4]]],
- ['face_to_face','Met face to face or verified with UAE Pass?',[['Yes',0],['No',2]]],
- ['source_of_funds_clear','Source of funds clear?',[['Yes',0],['Partly',2],['No',4]]],
- ['unusual_activity','Anything unusual about the transaction?',[['No',0],['Yes',4]]]];
-$('aml-q').innerHTML = Q.map(([k,l,o]) => `<div style="margin-bottom:14px"><label for="aml-${k}">${esc(l)}</label><select id="aml-${k}">${o.map(([t,p],i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></div>`).join('');
-const ACT = {Low:'Simplified due diligence may be possible if your risk assessment allows it. Keep records and review periodically.',
- Medium:'Standard customer due diligence: verify identity and beneficial owners, understand the purpose of the relationship, monitor ongoing.',
- High:'Enhanced due diligence: verify source of funds and wealth, get senior management approval, monitor more often. Consider whether a suspicious transaction report is needed.',
- Prohibited:'Do not proceed. Freeze without delay where required and report under targeted financial sanctions procedures.'};
-function aml(){ let score = 0; const why = [];
-  Q.forEach(([k,l,o]) => { const [t,p] = o[$('aml-'+k).value]; score += p; if (p) why.push(`${l.replace(/\?$/,'')}: ${t} (+${p})`); });
-  let lv = score >= 12 ? 'High' : score >= 6 ? 'Medium' : 'Low';
-  if ($('aml-pep').checked){ lv = 'High'; why.unshift('Politically exposed person: always High'); }
-  if ($('aml-country').value === '3'){ lv = 'High'; why.unshift('FATF call-for-action country: always High'); }
-  if ($('aml-san').checked){ lv = 'Prohibited'; why.unshift('Confirmed sanctions match'); }
-  $('aml-level').textContent = lv + (lv === 'Prohibited' ? '' : ' risk'); $('aml-level').className = 'badge lv-' + lv;
-  $('aml-bar').style.width = Math.min(100, score / 26 * 100) + '%';
-  $('aml-score').textContent = `Score ${score} out of 26`;
-  $('aml-action').textContent = ACT[lv];
-  $('aml-why').innerHTML = why.length ? why.map(w => `<li>${esc(w)}</li>`).join('') : '<li>No risk factors selected.</li>'; }
-on(['aml-pep','aml-san', ...Q.map(q => 'aml-'+q[0])], aml);
 
-route(); vat(); trn(); ct(); inv(); ei(); aml();
+/* tell the parent page our height so the embed has no inner scrollbar */
+const sendH = () => { try { parent.postMessage({isabToolsHeight: document.documentElement.scrollHeight}, '*'); } catch(e){} };
+new ResizeObserver(sendH).observe(document.body); addEventListener('hashchange', () => setTimeout(sendH, 50));
+route(); vat(); trn(); ct(); inv(); ei();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
