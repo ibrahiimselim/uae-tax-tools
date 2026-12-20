@@ -6,7 +6,7 @@
 <title>UAE tax tools – iSAB</title>
 <meta name="claude:search" content="Free, open-source UAE tax tools from iSAB, an accounting firm in Dubai. Three tabs: a VAT calculator, a Corporate Tax estimator with Small Business Relief, and a tax invoice checklist with e-invoicing deadlines. Navy and bronze branded page, like a set of online tax calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--navy:#004374;--deep:#0b1520;--bg:light-dark(#fff,#0b1520);--ink:light-dark(#1d2833,#f2f5f8);--soft:light-dark(#5b6670,#a9b6c2);--line:light-dark(#e2e7ec,#22324a);--field:light-dark(#f4f7fa,#132235);--acc:light-dark(#9c5814,#d9954f);--ok:light-dark(#1d7a46,#7fd6a1);--bad:light-dark(#b3261e,#ff9b94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,6 +23,13 @@ a{color:var(--acc)}
 /* when embedded in isab.ae: hide our own header bar, intro and footer */
 .embedded .bar,.embedded .intro,.embedded footer{display:none}
 .embedded .hero{padding-top:12px;border-radius:14px 14px 0 0}
+.langbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;min-height:40px;font:600 15px Cairo,Inter,sans-serif;cursor:pointer}
+.barright{display:flex;gap:10px;align-items:center}
+[dir=rtl] body{font-family:Cairo,Inter,Arial,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.3}
+[dir=rtl] .row b,[dir=rtl] input{direction:ltr;unicode-bidi:plaintext}
+[dir=rtl] .row b{text-align:left}
+[dir=rtl] .c,[dir=rtl] .steps div.me{box-shadow:inset -4px 0 0 var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
@@ -53,7 +60,7 @@ a{color:var(--acc)}
         <path d="M64.9174 19.7082C65.7524 19.0358 66.1724 17.8481 66.1774 16.1453C66.1774 13.2428 64.1688 11.7915 60.1518 11.7915H48.2193C48.0562 11.7915 47.9673 11.8786 47.9673 12.06V28.5319C47.9636 28.5648 47.9676 28.5982 47.9791 28.6294C47.9905 28.6606 48.0091 28.6889 48.0334 28.712C48.0577 28.7351 48.0871 28.7524 48.1193 28.7627C48.1515 28.773 48.1857 28.776 48.2193 28.7713H60.9448C61.8084 28.7834 62.6708 28.7032 63.5166 28.5319C64.1691 28.4022 64.7857 28.1375 65.325 27.7554C65.9064 27.3475 66.3503 26.7791 66.5998 26.1228C66.8796 25.3497 67.0152 24.5337 67 23.7137C67 21.7109 66.3058 20.3782 64.9174 19.7154M50.1907 14.0265H60.8337C61.6622 13.9712 62.4873 14.1744 63.1905 14.607C63.4625 14.8291 63.6763 15.1115 63.8143 15.4308C63.9522 15.7502 64.0102 16.0971 63.9835 16.4428C64.0373 16.8156 63.9807 17.1956 63.8204 17.5377C63.6602 17.8798 63.4029 18.1698 63.0793 18.373C62.4023 18.7412 61.6265 18.8982 60.8559 18.8229H50.1907V14.0265ZM64.028 25.8615C63.3321 26.3959 62.4565 26.6549 61.5748 26.5872H50.1907V20.9998H61.5155C62.0129 20.9924 62.5097 21.0362 62.9978 21.1304C63.3514 21.1977 63.6901 21.3255 63.9984 21.5078C64.298 21.7837 64.5283 22.1238 64.671 22.5015C64.8138 22.8793 64.8651 23.2842 64.821 23.6846C64.8615 24.0782 64.8164 24.4756 64.6886 24.8508C64.5609 25.226 64.3534 25.5705 64.0799 25.8615"/>
         <path d="M64.8062 0C64.8062 0 35.9754 10.7756 1.66016 0C1.66016 0 30.0833 14.6578 64.8062 0Z" fill="#d9954f"/>
       </svg>
-      <a class="site" href="https://isab.ae">isab.ae</a>
+      <div class="barright"><button id="lang" class="langbtn" type="button" lang="ar">العربية</button><a class="site" href="https://isab.ae">isab.ae</a></div>
     </div>
     <div class="intro">
       <span class="tag">Free and open source</span>
@@ -212,6 +219,28 @@ footer a{color:#f1c79b}
 </footer>
 
 <script>
+const I18N_AR = {"Free and open source": "مجانية ومفتوحة المصدر", "UAE tax tools": "أدوات الضرائب في الإمارات", "UAE AML tools": "أدوات مكافحة غسل الأموال في الإمارات", "Quick answers on VAT, Corporate Tax and tax invoices.": "إجابات سريعة عن ضريبة القيمة المضافة وضريبة الشركات والفواتير الضريبية.", "VAT": "ضريبة القيمة المضافة", "Corporate Tax": "ضريبة الشركات", "Tax invoice": "الفاتورة الضريبية", "VAT calculator": "حاسبة ضريبة القيمة المضافة", "Amount (AED)": "المبلغ (درهم)", "Exclusive of VAT": "غير شامل ضريبة القيمة المضافة", "Inclusive of VAT": "شامل ضريبة القيمة المضافة", "Type of supply": "نوع التوريد", "Standard rated (5%)": "خاضع للنسبة الأساسية (5%)", "Zero rated (0%)": "خاضع لنسبة الصفر (0%)", "Exempt": "معفى", "Out of scope": "خارج نطاق الضريبة", "Check a TRN's format (optional)": "التحقق من صيغة رقم التسجيل الضريبي (اختياري)", "VAT amount": "مبلغ الضريبة", "Corporate Tax estimate": "تقدير ضريبة الشركات", "Total revenue for the year (AED)": "إجمالي الإيرادات للسنة (درهم)", "Taxable income, i.e. profit after tax adjustments (AED)": "الدخل الخاضع للضريبة، أي الربح بعد التعديلات الضريبية (درهم)", "Tax period ends in": "تنتهي الفترة الضريبية في سنة", "Does any of these apply? (most small businesses: no)": "هل ينطبق أيٌّ مما يلي؟ (معظم الشركات الصغيرة: لا)", "Revenue went over AED 3m in an earlier period": "تجاوزت الإيرادات 3 ملايين درهم في فترة سابقة", "Qualifying Free Zone Person": "شخص مؤهل في منطقة حرة", "Part of a large multinational group": "جزء من مجموعة كبيرة متعددة الجنسيات", "Taxed at 0%": "الخاضع لنسبة 0%", "Taxed at 9%": "الخاضع لنسبة 9%", "0% on the first AED 375,000 of taxable income, 9% above it. Small Business Relief applies automatically here when revenue is AED 3m or less, for tax periods ending on or before 31 December 2029; in your real return you must claim it, and still register and file. Not covered: free zone qualifying income, tax losses, the minimum top-up tax for large groups.": "0% على أول 375,000 درهم من الدخل الخاضع للضريبة، و9% على ما يزيد عن ذلك. يُطبَّق إعفاء الأعمال الصغيرة هنا تلقائيًا عندما تكون الإيرادات 3 ملايين درهم أو أقل، للفترات الضريبية المنتهية في 31 ديسمبر 2029 أو قبله؛ وفي إقرارك الفعلي يجب أن تطلبه، مع الالتزام بالتسجيل وتقديم الإقرار. لا يشمل: الدخل المؤهل في المناطق الحرة، والخسائر الضريبية، والحد الأدنى للضريبة التكميلية للمجموعات الكبيرة.", "Tax invoice checklist": "قائمة التحقق من الفاتورة الضريبية", "Tick what your invoice shows. Based on the contents of a full tax invoice under the VAT Executive Regulation.": "ضع علامة على ما تتضمنه فاتورتك. استنادًا إلى محتويات الفاتورة الضريبية الكاملة وفق اللائحة التنفيذية لضريبة القيمة المضافة.", "Customer is VAT registered": "العميل مسجّل في ضريبة القيمة المضافة", "Supply date differs from invoice date": "تاريخ التوريد يختلف عن تاريخ الفاتورة", "There is a discount": "يوجد خصم", "Invoice is in a foreign currency": "الفاتورة بعملة أجنبية", "Reverse charge applies": "تنطبق آلية الاحتساب العكسي", "On the invoice": "في الفاتورة", "Missing": "الناقص", "E-invoicing deadline": "موعد الفوترة الإلكترونية", "Mandatory for B2B and B2G invoices, sent through an Accredited Service Provider (ASP) in the PINT AE format with 51 mandatory fields. B2C is out of scope for now.": "إلزامية للفواتير بين الشركات وللجهات الحكومية، وتُرسل عبر مزوّد خدمة معتمد بصيغة PINT AE مع 51 حقلًا إلزاميًا. الفواتير الموجهة للمستهلكين خارج النطاق حاليًا.", "Annual revenue (AED)": "الإيرادات السنوية (درهم)", "Government entity": "جهة حكومية", "Dates under Ministerial Decision No. 244 of 2025 as amended. Check the Ministry of Finance for changes.": "المواعيد وفق القرار الوزاري رقم 244 لسنة 2025 وتعديلاته. تابع وزارة المالية لأي تغييرات.", "Look beyond your company's numbers.": "انظر إلى ما وراء أرقام شركتك.", "iSAB is an accounting, bookkeeping, VAT, corporate tax and advisory firm for UAE businesses. Need help with a return, registration or e-invoicing? Talk to us.": "iSAB شركة متخصصة في المحاسبة ومسك الدفاتر وضريبة القيمة المضافة وضريبة الشركات والاستشارات للشركات في الإمارات. تحتاج مساعدة في إقرار أو تسجيل أو الفوترة الإلكترونية؟ تواصل معنا.", "iSAB is an accounting, bookkeeping, VAT, corporate tax and advisory firm for UAE businesses. Need help with your AML risk assessment, policies, goAML registration or MLRO support? Talk to us.": "iSAB شركة متخصصة في المحاسبة ومسك الدفاتر وضريبة القيمة المضافة وضريبة الشركات والاستشارات للشركات في الإمارات. تحتاج مساعدة في تقييم مخاطر غسل الأموال أو السياسات أو التسجيل في goAML أو دعم مسؤول الإبلاغ؟ تواصل معنا.", "Calculations and checklists only, not tax or legal advice. Open source under the MIT licence.": "حسابات وقوائم تحقق فقط، وليست استشارة ضريبية أو قانونية. مفتوحة المصدر بموجب رخصة MIT.", "An illustrative model, not legal or compliance advice. Open source under the MIT licence.": "نموذج توضيحي، وليس استشارة قانونية أو استشارة امتثال. مفتوح المصدر بموجب رخصة MIT.", "+971 4 409 6813 · WhatsApp +971 50 205 8777": "هاتف ‎+971 4 409 6813‎ · واتساب ‎+971 50 205 8777‎", "Level 21, Al Habtoor Business Tower, Dubai Marina, Dubai, UAE": "الطابق 21، برج الحبتور للأعمال، دبي مارينا، دبي، الإمارات", "Score your customers' money laundering risk and see what due diligence to apply.": "قيّم مخاطر غسل الأموال لدى عملائك، واعرف إجراءات العناية الواجبة المطلوبة.", "AML customer risk score": "تقييم مخاطر العميل لمكافحة غسل الأموال", "For accountants, brokers, dealers and corporate service providers. Answer for one customer.": "للمحاسبين والوسطاء والتجار ومزوّدي خدمات الشركات. أجب عن عميل واحد.", "Customer or owner is a politically exposed person": "العميل أو المالك شخص سياسي ممثل للمخاطر", "Confirmed sanctions match": "تطابق مؤكد مع قوائم العقوبات", "What to do": "ما يجب فعله", "An illustrative model: adapt the factors and weights to your own business-wide risk assessment and your supervisor's guidance. It does not screen names; run sanctions and PEP screening separately. Score 0–5 Low, 6–11 Medium, 12+ High.": "نموذج توضيحي: عدّل العوامل والأوزان بما يتوافق مع تقييم المخاطر على مستوى منشأتك وإرشادات الجهة الرقابية. لا يقوم بفحص الأسماء؛ أجرِ فحص العقوبات والأشخاص السياسيين ممثلي المخاطر بشكل منفصل. النتيجة 0–5 منخفضة، 6–11 متوسطة، 12 فأكثر مرتفعة.", "Enter a number, for example 1250.50": "أدخل رقمًا، مثل 1250.50", "No VAT is charged on this type of supply.": "لا تُفرض ضريبة القيمة المضافة على هذا النوع من التوريد.", "VAT = amount inclusive of VAT × 5/105.": "الضريبة = المبلغ الشامل للضريبة × 5/105.", "VAT = amount exclusive of VAT × 5%. Rounded to the nearest fils.": "الضريبة = المبلغ غير الشامل للضريبة × 5%. مقرّبة لأقرب فلس.", "TRN format looks right: 15 digits. Format only, not registration.": "صيغة رقم التسجيل الضريبي صحيحة: 15 رقمًا. هذا تحقق من الصيغة فقط، وليس من التسجيل.", "Not a valid TRN format": "صيغة رقم التسجيل الضريبي غير صحيحة", "digits only, please": "أرقام فقط من فضلك", "enter your revenue to check Small Business Relief": "أدخل إيراداتك للتحقق من إعفاء الأعمال الصغيرة", "revenue is above AED 3,000,000": "الإيرادات تتجاوز 3,000,000 درهم", "revenue went over AED 3m in an earlier period": "تجاوزت الإيرادات 3 ملايين درهم في فترة سابقة", "it only covers tax periods ending by 31 December 2029": "لا يشمل إلا الفترات الضريبية المنتهية بحلول 31 ديسمبر 2029", "Qualifying Free Zone Persons cannot use it": "لا يحق للأشخاص المؤهلين في المناطق الحرة الاستفادة منه", "large multinational group members cannot use it": "لا يحق لأعضاء المجموعات الكبيرة متعددة الجنسيات الاستفادة منه", "Revenue is AED 3 million or less, so Small Business Relief means no Corporate Tax. Tick it in your Corporate Tax return; you still need to register and file.": "الإيرادات 3 ملايين درهم أو أقل، لذا يعني إعفاء الأعمال الصغيرة عدم استحقاق ضريبة الشركات. اختره في إقرار ضريبة الشركات؛ ويظل عليك التسجيل وتقديم الإقرار.", "Small Business Relief does not apply: ": "لا ينطبق إعفاء الأعمال الصغيرة: ", " Enter taxable income to work out the tax.": " أدخل الدخل الخاضع للضريبة لحساب الضريبة.", "Below AED 375,000: no tax due.": "أقل من 375,000 درهم: لا توجد ضريبة مستحقة.", "The words \"Tax Invoice\" clearly shown": "عبارة \"فاتورة ضريبية\" بشكل واضح", "Supplier name": "اسم المورّد", "Supplier address": "عنوان المورّد", "Supplier TRN": "رقم التسجيل الضريبي للمورّد", "Customer name": "اسم العميل", "Customer address": "عنوان العميل", "Customer TRN": "رقم التسجيل الضريبي للعميل", "Sequential invoice number": "رقم فاتورة متسلسل", "Date of issue": "تاريخ الإصدار", "Date of supply": "تاريخ التوريد", "Description of goods or services": "وصف السلع أو الخدمات", "Unit price on each line": "سعر الوحدة في كل بند", "Quantity on each line": "الكمية في كل بند", "VAT rate on each line": "نسبة الضريبة في كل بند", "Amount on each line in AED": "مبلغ كل بند بالدرهم", "Amount of the discount": "مبلغ الخصم", "Total amount payable in AED": "إجمالي المبلغ المستحق بالدرهم", "VAT amount payable in AED": "مبلغ الضريبة المستحق بالدرهم", "Exchange rate used": "سعر الصرف المستخدم", "Statement that the customer must account for VAT (reverse charge)": "عبارة تفيد بأن العميل ملزم باحتساب الضريبة (الاحتساب العكسي)", "None": "لا شيء", "Everything a full tax invoice needs is there.": "تتضمن الفاتورة كل ما تحتاجه الفاتورة الضريبية الكاملة.", "Revenue AED 50m or more": "إيرادات 50 مليون درهم أو أكثر", "Revenue under AED 50m": "إيرادات أقل من 50 مليون درهم", "Government entities": "الجهات الحكومية", " · you": " · أنت", "Appoint ASP by": "تعيين مزوّد الخدمة المعتمد بحلول", "Go live": "بدء التطبيق", "30 Oct 2026": "30 أكتوبر 2026", "1 Jan 2027": "1 يناير 2027", "31 Mar 2027": "31 مارس 2027", "1 Jul 2027": "1 يوليو 2027", "1 Oct 2027": "1 أكتوبر 2027", "Customer type": "نوع العميل", "Individual": "فرد", "Company": "شركة", "Complex structure (layers, nominees)": "هيكل معقد (طبقات متعددة أو مالكون صوريون)", "Trust or foundation": "صندوق ائتماني أو مؤسسة", "Beneficial owners identified?": "هل تم تحديد المستفيدين الحقيقيين؟", "Yes, fully": "نعم، بالكامل", "Partly": "جزئيًا", "No": "لا", "Yes": "نعم", "Country risk": "مخاطر الدولة", "UAE or low risk": "الإمارات أو دولة منخفضة المخاطر", "Medium risk": "مخاطر متوسطة", "FATF increased monitoring (grey list)": "دولة تحت المتابعة المعززة لمجموعة العمل المالي (القائمة الرمادية)", "FATF call for action (black list)": "دولة خاضعة لدعوة مجموعة العمل المالي لاتخاذ إجراءات (القائمة السوداء)", "Customer's business": "نشاط العميل", "Standard risk": "مخاطر عادية", "Higher risk (cash-heavy, real estate, gold, virtual assets)": "مخاطر أعلى (تعامل نقدي كثيف، عقارات، ذهب، أصول افتراضية)", "Use of cash": "استخدام النقد", "Some": "بعض الشيء", "Mostly cash": "نقدًا في الغالب", "Met face to face or verified with UAE Pass?": "هل تمت مقابلته وجهًا لوجه أو التحقق عبر الهوية الرقمية (UAE Pass)؟", "Source of funds clear?": "هل مصدر الأموال واضح؟", "Anything unusual about the transaction?": "هل في المعاملة ما هو غير اعتيادي؟", "Simplified due diligence may be possible if your risk assessment allows it. Keep records and review periodically.": "قد تكفي إجراءات العناية الواجبة المبسطة إذا سمح بذلك تقييمك للمخاطر. احتفظ بالسجلات وراجعها دوريًا.", "Standard customer due diligence: verify identity and beneficial owners, understand the purpose of the relationship, monitor ongoing.": "إجراءات العناية الواجبة العادية: تحقق من الهوية والمستفيدين الحقيقيين، وافهم الغرض من العلاقة، وتابعها بشكل مستمر.", "Enhanced due diligence: verify source of funds and wealth, get senior management approval, monitor more often. Consider whether a suspicious transaction report is needed.": "إجراءات العناية الواجبة المعززة: تحقق من مصدر الأموال والثروة، واحصل على موافقة الإدارة العليا، وكثّف المتابعة. وقيّم الحاجة إلى رفع تقرير معاملة مشبوهة.", "Do not proceed. Freeze without delay where required and report under targeted financial sanctions procedures.": "لا تُكمل التعامل. جمّد الأموال دون تأخير حيث يلزم، وأبلغ وفق إجراءات العقوبات المالية المستهدفة.", "Politically exposed person: always High": "شخص سياسي ممثل للمخاطر: مرتفعة دائمًا", "FATF call-for-action country: always High": "دولة خاضعة لدعوة مجموعة العمل المالي: مرتفعة دائمًا", "No risk factors selected.": "لم يتم اختيار أي عوامل مخاطر.", "Low risk": "مخاطر منخفضة", "Medium risk ": "مخاطر متوسطة", "High risk": "مخاطر مرتفعة", "Prohibited": "محظور"};
+let LANG = 'en';
+try { LANG = localStorage.getItem('isabLang') || (new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en'); } catch(e){}
+function t(s){ return LANG === 'ar' && I18N_AR[s] !== undefined ? I18N_AR[s] : s; }
+const _i18nOrig = new Map();
+function _i18nWalk(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('script,style,svg,[data-noi18n]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n; while ((n = w.nextNode())){
+    if (LANG === 'ar'){ const k = n.nodeValue.trim(); if (I18N_AR[k] !== undefined){ if (!_i18nOrig.has(n)) _i18nOrig.set(n, n.nodeValue); n.nodeValue = n.nodeValue.replace(k, I18N_AR[k]); } }
+  }
+  if (LANG !== 'ar'){ _i18nOrig.forEach((v, n) => { n.nodeValue = v; }); _i18nOrig.clear(); }
+}
+function setLang(l){
+  LANG = l; try { localStorage.setItem('isabLang', l); } catch(e){}
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  if (l !== 'ar') _i18nWalk();
+  if (window.__rerender) window.__rerender();
+  if (l === 'ar') _i18nWalk();
+  const b = document.getElementById('lang'); if (b) b.textContent = l === 'ar' ? 'English' : 'العربية';
+}
+</script>
+<script>
 {
 const $ = id => document.getElementById(id);
 const on = (ids, f) => ids.forEach(i => { $(i).addEventListener('input', f); $(i).addEventListener('change', f); });
@@ -230,13 +259,13 @@ addEventListener('hashchange', route);
 
 /* VAT */
 function vat(){ const f = toFils($('amt').value), r = parseInt($('cat').value) || 0, incl = $('m-in').checked;
-  if (f === null){ ['v-net','v-vat','v-gross'].forEach(i => $(i).textContent = '—'); $('v-note').textContent = 'Enter a number, for example 1250.50'; return; }
+  if (f === null){ ['v-net','v-vat','v-gross'].forEach(i => $(i).textContent = '—'); $('v-note').textContent = t('Enter a number, for example 1250.50'); return; }
   let net, v, g; if (incl){ g = f; v = div(g*r, 10000 + r); net = g - v; } else { net = f; v = div(net*r, 10000); g = net + v; }
   $('v-net').textContent = fmt(net); $('v-vat').textContent = fmt(v); $('v-gross').textContent = fmt(g);
-  $('v-note').textContent = r === 0 ? 'No VAT is charged on this type of supply.' : incl ? 'VAT = amount inclusive of VAT × 5/105.' : 'VAT = amount exclusive of VAT × 5%. Rounded to the nearest fils.'; }
+  $('v-note').textContent = t(r === 0 ? 'No VAT is charged on this type of supply.' : incl ? 'VAT = amount inclusive of VAT × 5/105.' : 'VAT = amount exclusive of VAT × 5%. Rounded to the nearest fils.'); }
 function trn(){ const v = $('trn').value.trim(), o = $('trn-out'); if (!v){ o.textContent = ''; o.className = ''; return; }
   const d = v.replace(/[\s-]/g,''), ok = /^\d{15}$/.test(d);
-  o.textContent = ok ? 'TRN format looks right: 15 digits. Format only, not registration.' : `Not a valid TRN format: ${/^\d+$/.test(d) ? d.length + ' digits, needs 15' : 'digits only, please'}.`;
+  o.textContent = ok ? t('TRN format looks right: 15 digits. Format only, not registration.') : `${t('Not a valid TRN format')}: ${/^\d+$/.test(d) ? (LANG === 'ar' ? d.length + ' رقمًا، والمطلوب 15' : d.length + ' digits, needs 15') : t('digits only, please')}.`;
   o.className = ok ? 'ok' : 'bad'; }
 on(['amt','cat','m-ex','m-in'], vat); on(['trn'], trn);
 
@@ -244,19 +273,19 @@ on(['amt','cat','m-ex','m-in'], vat); on(['trn'], trn);
 const T = 37500000, SBR_REV = 300000000;
 function ct(){ const ti = toFils($('ct-ti').value), rev = toFils($('ct-rev').value), end = $('ct-end').value, note = [];
   const why = [];
-  if (rev === null) why.push('enter your revenue to check Small Business Relief');
-  else if (rev > SBR_REV) why.push('revenue is above AED 3,000,000');
-  if ($('ct-prev').checked) why.push('revenue went over AED 3m in an earlier period');
-  if (Number(end) > 2029) why.push('it only covers tax periods ending by 31 December 2029');
-  if ($('ct-fz').checked) why.push('Qualifying Free Zone Persons cannot use it');
-  if ($('ct-mne').checked) why.push('large multinational group members cannot use it');
+  if (rev === null) why.push(t('enter your revenue to check Small Business Relief'));
+  else if (rev > SBR_REV) why.push(t('revenue is above AED 3,000,000'));
+  if ($('ct-prev').checked) why.push(t('revenue went over AED 3m in an earlier period'));
+  if (Number(end) > 2029) why.push(t('it only covers tax periods ending by 31 December 2029'));
+  if ($('ct-fz').checked) why.push(t('Qualifying Free Zone Persons cannot use it'));
+  if ($('ct-mne').checked) why.push(t('large multinational group members cannot use it'));
   if (!why.length){ $('ct-zero').textContent = ti === null ? '—' : fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
-    $('ct-note').textContent = 'Revenue is AED 3 million or less, so Small Business Relief means no Corporate Tax. Tick it in your Corporate Tax return; you still need to register and file.'; return; }
-  note.push('Small Business Relief does not apply: ' + why.join('; ') + '.');
-  if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = note.join(' ') + ' Enter taxable income to work out the tax.'; return; }
+    $('ct-note').textContent = t('Revenue is AED 3 million or less, so Small Business Relief means no Corporate Tax. Tick it in your Corporate Tax return; you still need to register and file.'); return; }
+  note.push(t('Small Business Relief does not apply: ') + why.join(LANG === 'ar' ? '؛ ' : '; ') + '.');
+  if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = note.join(' ') + t(' Enter taxable income to work out the tax.'); return; }
   const nine = Math.max(0, ti - T), zero = ti - nine, tax = div(nine*9, 100);
   $('ct-zero').textContent = fmt(zero); $('ct-nine').textContent = fmt(nine); $('ct-tax').textContent = fmt(tax);
-  $('ct-note').textContent = note.join(' ') || (nine ? '' : 'Below AED 375,000: no tax due.'); }
+  $('ct-note').textContent = note.join(' ') || (nine ? '' : t('Below AED 375,000: no tax due.')); }
 on(['ct-ti','ct-rev','ct-end','ct-prev','ct-fz','ct-mne'], ct);
 
 /* Invoice */
@@ -270,21 +299,23 @@ const FIELDS = [
 $('iv-fields').innerHTML = FIELDS.map(([k,l,w]) => `<label class="chk" data-w="${w}"><input type="checkbox" id="iv-${k}"> ${esc(l)}</label>`).join('');
 function inv(){ const act = {a:true, buyer:$('iv-c-buyer').checked, date:$('iv-c-date').checked, disc:$('iv-c-disc').checked, fx:$('iv-c-fx').checked, rc:$('iv-c-rc').checked};
   const miss = [];
-  FIELDS.forEach(([k,l,w]) => { const show = act[w]; $('iv-'+k).closest('label').hidden = !show; if (show && !$('iv-'+k).checked) miss.push(l); });
-  $('iv-count').textContent = miss.length ? miss.length : 'None';
-  $('iv-missing').innerHTML = miss.length ? miss.map(m => `<li>${esc(m)}</li>`).join('') : '<li>Everything a full tax invoice needs is there.</li>'; }
+  FIELDS.forEach(([k,l,w]) => { const show = act[w]; $('iv-'+k).closest('label').hidden = !show; if (show && !$('iv-'+k).checked) miss.push(t(l)); });
+  $('iv-count').textContent = miss.length ? miss.length : t('None');
+  $('iv-missing').innerHTML = miss.length ? miss.map(m => `<li>${esc(m)}</li>`).join('') : '<li>' + t('Everything a full tax invoice needs is there.') + '</li>'; }
 on(['iv-c-buyer','iv-c-date','iv-c-disc','iv-c-fx','iv-c-rc', ...FIELDS.map(f => 'iv-'+f[0])], inv);
 function ei(){ const rev = toFils($('ei-rev').value), gov = $('ei-gov').checked;
   const P = [['Revenue AED 50m or more','30 Oct 2026','1 Jan 2027'],['Revenue under AED 50m','31 Mar 2027','1 Jul 2027'],['Government entities','31 Mar 2027','1 Oct 2027']];
   const me = gov ? 2 : rev === null ? -1 : rev >= 5000000000 ? 0 : 1;
-  $('ei-steps').innerHTML = P.map(([n,a,g],i) => `<div class="${i===me?'me':''}"><span>${n}${i===me?' · you':''}<br><small>Appoint ASP by ${a}</small></span><b>Go live ${g}</b></div>`).join(''); }
+  $('ei-steps').innerHTML = P.map(([n,a,g],i) => `<div class="${i===me?'me':''}"><span>${t(n)}${i===me?t(' · you'):''}<br><small>${t('Appoint ASP by')} ${t(a)}</small></span><b>${t('Go live')} ${t(g)}</b></div>`).join(''); }
 on(['ei-rev','ei-gov'], ei);
 
 
 /* tell the parent page our height so the embed has no inner scrollbar */
 const sendH = () => { try { parent.postMessage({isabToolsHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); } catch(e){} };
 new ResizeObserver(sendH).observe(document.body); addEventListener('hashchange', () => setTimeout(sendH, 50));
-route(); vat(); trn(); ct(); inv(); ei();
+window.__rerender = () => { route(); vat(); trn(); ct(); inv(); ei(); };
+document.getElementById('lang').addEventListener('click', () => setLang(LANG === 'ar' ? 'en' : 'ar'));
+setLang(LANG);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
