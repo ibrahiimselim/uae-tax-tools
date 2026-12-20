@@ -135,9 +135,9 @@ h3{font-size:18px;margin:22px 0 6px}
       <h2>Corporate Tax estimate</h2>
       <div><label for="ct-ti">Taxable income (AED)</label><input id="ct-ti" type="text" inputmode="decimal" value="1000000" autocomplete="off"></div>
       <div><label for="ct-rev">Revenue for the period (AED)</label><input id="ct-rev" type="text" inputmode="decimal" value="2500000" autocomplete="off"></div>
-      <div><label for="ct-end">Tax period ends</label><input id="ct-end" type="date" value="2027-12-31"></div>
+      <div><label for="ct-end">Tax period ends in</label><select id="ct-end"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option></select></div>
       <div>
-        <label class="chk"><input type="checkbox" id="ct-sbr" checked> Elect Small Business Relief</label>
+        <label style="margin-top:4px">Does any of these apply? (most small businesses: no)</label>
         <label class="chk"><input type="checkbox" id="ct-prev"> Revenue went over AED 3m in an earlier period</label>
         <label class="chk"><input type="checkbox" id="ct-fz"> Qualifying Free Zone Person</label>
         <label class="chk"><input type="checkbox" id="ct-mne"> Part of a large multinational group</label>
@@ -148,7 +148,7 @@ h3{font-size:18px;margin:22px 0 6px}
       <div class="row"><span>Taxed at 9%</span><b id="ct-nine"></b></div>
       <div class="row hi"><span>Corporate Tax</span><b id="ct-tax"></b></div>
       <p class="note" id="ct-note"></p>
-      <p class="note">0% on the first AED 375,000 of taxable income, 9% above it. Small Business Relief is for resident businesses with revenue up to AED 3m, for tax periods ending on or before 31 December 2029. You still register and file. Not covered: free zone qualifying income, tax losses, the minimum top-up tax for large groups.</p>
+      <p class="note">0% on the first AED 375,000 of taxable income, 9% above it. Small Business Relief applies automatically here when revenue is AED 3m or less, for tax periods ending on or before 31 December 2029; in your real return you must claim it, and still register and file. Not covered: free zone qualifying income, tax losses, the minimum top-up tax for large groups.</p>
     </div>
   </div>
 </section>
@@ -244,22 +244,20 @@ on(['amt','cat','m-ex','m-in'], vat); on(['trn'], trn);
 const T = 37500000, SBR_REV = 300000000;
 function ct(){ const ti = toFils($('ct-ti').value), rev = toFils($('ct-rev').value), end = $('ct-end').value, note = [];
   if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = 'Enter taxable income.'; return; }
-  if ($('ct-sbr').checked){
-    const why = [];
-    if (rev === null) why.push('enter the revenue');
-    else if (rev > SBR_REV) why.push('revenue is above AED 3,000,000');
-    if ($('ct-prev').checked) why.push('revenue went over AED 3m in an earlier period');
-    if (!end) why.push('enter the period end date'); else if (end > '2029-12-31') why.push('the period ends after 31 December 2029');
-    if ($('ct-fz').checked) why.push('Qualifying Free Zone Persons cannot elect it');
-    if ($('ct-mne').checked) why.push('large multinational group members cannot elect it');
-    if (!why.length){ $('ct-zero').textContent = fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
-      $('ct-note').textContent = 'Small Business Relief applies: treated as having no taxable income.'; return; }
-    note.push('Small Business Relief not available: ' + why.join('; ') + '.');
-  }
+  const why = [];
+  if (rev === null) why.push('enter your revenue to check Small Business Relief');
+  else if (rev > SBR_REV) why.push('revenue is above AED 3,000,000');
+  if ($('ct-prev').checked) why.push('revenue went over AED 3m in an earlier period');
+  if (Number(end) > 2029) why.push('it only covers tax periods ending by 31 December 2029');
+  if ($('ct-fz').checked) why.push('Qualifying Free Zone Persons cannot use it');
+  if ($('ct-mne').checked) why.push('large multinational group members cannot use it');
+  if (!why.length){ $('ct-zero').textContent = fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
+    $('ct-note').textContent = 'Revenue is AED 3 million or less, so Small Business Relief means no Corporate Tax. Tick it in your Corporate Tax return; you still need to register and file.'; return; }
+  note.push('Small Business Relief does not apply: ' + why.join('; ') + '.');
   const nine = Math.max(0, ti - T), zero = ti - nine, tax = div(nine*9, 100);
   $('ct-zero').textContent = fmt(zero); $('ct-nine').textContent = fmt(nine); $('ct-tax').textContent = fmt(tax);
   $('ct-note').textContent = note.join(' ') || (nine ? '' : 'Below AED 375,000: no tax due.'); }
-on(['ct-ti','ct-rev','ct-end','ct-sbr','ct-prev','ct-fz','ct-mne'], ct);
+on(['ct-ti','ct-rev','ct-end','ct-prev','ct-fz','ct-mne'], ct);
 
 /* Invoice */
 const FIELDS = [
