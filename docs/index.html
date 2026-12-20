@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iSAB tax tools</title>
+<meta name="claude:search" content="Free, open-source UAE tax tools from iSAB, an accounting firm in Dubai. Four tabs: a VAT calculator, a Corporate Tax estimator with Small Business Relief, a tax invoice checklist with e-invoicing deadlines, and an AML customer risk-scoring tool. Navy and bronze branded page, like a set of online tax calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#004374;--deep:#0b1520;--bg:light-dark(#fff,#0b1520);--ink:light-dark(#1d2833,#f2f5f8);--soft:light-dark(#5b6670,#a9b6c2);--line:light-dark(#e2e7ec,#22324a);--field:light-dark(#f4f7fa,#132235);--acc:light-dark(#9c5814,#d9954f);--ok:light-dark(#1d7a46,#7fd6a1);--bad:light-dark(#b3261e,#ff9b94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+p{color:var(--soft);max-width:70ch}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+input,select{width:100%;font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,button:focus-visible,a:focus-visible,.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.logo{display:block;width:96px;color:#fff}
+.bar a.site{color:#fff;opacity:.85;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px}
+.intro{padding:14px 0 22px}
+.intro h1{font-size:clamp(32px,6vw,52px);margin:0 0 10px}
+.intro p{color:#d4e1ec;margin:0}
+.tag{display:inline-block;color:#f1c79b;font-size:14px;font-weight:600;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.tabs a{flex:none;color:#d4e1ec;text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px;border-radius:10px 10px 0 0;min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <svg class="logo" viewBox="0 0 67 29" role="img" aria-label="iSAB" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.72693 16.2977C1.15678 16.2963 0.601674 16.1185 0.140869 15.7898V28.5101C0.140869 28.6843 0.222396 28.7713 0.39286 28.7713H2.96465C3.13512 28.7713 3.21664 28.6843 3.21664 28.5101V15.8696C2.77558 16.1504 2.26045 16.2992 1.73434 16.2977"/>
+        <path d="M3.18692 13.7362C3.18986 14.0167 3.1076 14.2917 2.95059 14.5263C2.79358 14.7609 2.56891 14.9445 2.3051 15.0538C2.04128 15.1631 1.75024 15.1932 1.46892 15.1403C1.1876 15.0873 0.928699 14.9537 0.725093 14.7564C0.521486 14.5591 0.382361 14.307 0.325384 14.0322C0.268407 13.7573 0.296149 13.4721 0.405087 13.2127C0.514024 12.9533 0.699244 12.7314 0.937223 12.5753C1.1752 12.4191 1.45521 12.3358 1.74168 12.3358C2.12242 12.3357 2.4878 12.4828 2.75841 12.745C3.02903 13.0073 3.18301 13.3635 3.18692 13.7362Z"/>
+        <path d="M25.1102 23.8878C25.1102 25.6922 24.6161 26.9984 23.6279 27.8062C23.121 28.1724 22.5355 28.4206 21.9159 28.5319C21.0918 28.6973 20.2519 28.7752 19.4108 28.7641H10.932C9.50341 28.8503 8.08932 28.4419 6.93723 27.6103C6.37589 27.16 5.93145 26.586 5.64031 25.9352C5.34917 25.2844 5.21961 24.5753 5.26223 23.8661C5.26223 23.7064 5.33634 23.6193 5.48457 23.6193H7.21145C7.24513 23.6157 7.27921 23.6197 7.31109 23.6309C7.34297 23.6421 7.37181 23.6603 7.39541 23.6841C7.419 23.7079 7.43673 23.7367 7.44724 23.7682C7.45775 23.7997 7.46075 23.8332 7.45603 23.8661C7.45887 24.3358 7.55975 24.8001 7.75249 25.2303C7.93561 25.6238 8.25627 25.9403 8.65669 26.1228C9.02409 26.2899 9.41309 26.4071 9.81289 26.4711C10.3628 26.5707 10.9213 26.6169 11.4805 26.609H19.3367C19.8591 26.6196 20.3811 26.5733 20.8931 26.4711C21.2611 26.4053 21.6146 26.2777 21.9381 26.0938C22.2795 25.8916 22.5407 25.5821 22.6793 25.2157C22.8371 24.7855 22.9125 24.3304 22.9016 23.8733C22.9389 23.395 22.8138 22.9181 22.5458 22.5165C22.2777 22.115 21.8817 21.8114 21.4193 21.6529C20.9112 21.4475 20.3737 21.3202 19.8258 21.2756C19.0626 21.1977 18.2956 21.1614 17.5283 21.1667H16.8761C16.6315 21.1667 16.3498 21.1667 16.0237 21.1667H15.0899C15.0456 21.1607 15.0007 21.1607 14.9565 21.1667H14.7638H14.408H13.3926H12.6515C10.8837 21.2557 9.11642 20.9813 7.46344 20.3613C5.91197 19.6501 5.13623 18.3295 5.13623 16.3993C5.13623 13.3081 6.91499 11.7625 10.4725 11.7625H19.1143C23.0227 11.7625 24.9768 13.3976 24.9768 16.6678C24.9768 16.8057 24.9101 16.8782 24.7841 16.8782H22.9757C22.9461 16.883 22.9157 16.8809 22.887 16.8721C22.8583 16.8634 22.8321 16.8481 22.8105 16.8277C22.7889 16.8073 22.7725 16.7821 22.7626 16.7544C22.7527 16.7266 22.7495 16.697 22.7534 16.6678C22.7481 16.2006 22.6473 15.7392 22.4569 15.3109C22.2635 14.9575 21.956 14.6768 21.5824 14.5127C20.697 14.1598 19.7427 14.0037 18.7882 14.0555H10.4132C9.94026 14.046 9.46776 14.0898 9.00503 14.1861C8.6895 14.2561 8.38697 14.3736 8.10824 14.5344C7.82681 14.774 7.61143 15.0789 7.48191 15.4213C7.3524 15.7637 7.31291 16.1324 7.36709 16.4936C7.34977 16.9495 7.48527 17.3984 7.75291 17.7718C8.02055 18.1452 8.40564 18.4226 8.84939 18.5617C10.0941 18.9604 11.4028 19.1326 12.7108 19.0696H13.5557C13.9411 19.0696 14.4006 19.0696 14.9268 19.0696C14.9859 19.0766 15.0456 19.0766 15.1047 19.0696H15.3122H15.668H16.5425H17.1503C18.2288 19.06 19.3066 19.1304 20.3743 19.2801C21.1658 19.3912 21.94 19.5984 22.6793 19.8969C23.4595 20.2604 24.1093 20.8466 24.5431 21.5782C24.977 22.3099 25.1747 23.153 25.1102 23.9967"/>
+        <path d="M46.6035 28.394V28.4448L37.9543 11.8568C37.9359 11.8462 37.9206 11.8313 37.9098 11.8133H35.1601C35.1308 11.8099 35.1011 11.8127 35.073 11.8215C35.0449 11.8302 35.019 11.8448 34.9971 11.8641L26.3997 28.4448V28.394C26.383 28.4074 26.3691 28.4239 26.3589 28.4426C26.3487 28.4613 26.3425 28.4818 26.3405 28.5029C26.3405 28.6625 26.422 28.7423 26.5924 28.7423H28.6454V28.6843L30.6688 24.7441H42.1937L44.2466 28.6843C44.2539 28.7104 44.2539 28.7379 44.2466 28.7641H46.4108C46.559 28.7641 46.6331 28.6843 46.6331 28.5246C46.6398 28.4886 46.6398 28.4518 46.6331 28.4158M31.8101 22.6833L36.472 13.787L41.0449 22.6905L31.8101 22.6833Z"/>
+        <path d="M64.9174 19.7082C65.7524 19.0358 66.1724 17.8481 66.1774 16.1453C66.1774 13.2428 64.1688 11.7915 60.1518 11.7915H48.2193C48.0562 11.7915 47.9673 11.8786 47.9673 12.06V28.5319C47.9636 28.5648 47.9676 28.5982 47.9791 28.6294C47.9905 28.6606 48.0091 28.6889 48.0334 28.712C48.0577 28.7351 48.0871 28.7524 48.1193 28.7627C48.1515 28.773 48.1857 28.776 48.2193 28.7713H60.9448C61.8084 28.7834 62.6708 28.7032 63.5166 28.5319C64.1691 28.4022 64.7857 28.1375 65.325 27.7554C65.9064 27.3475 66.3503 26.7791 66.5998 26.1228C66.8796 25.3497 67.0152 24.5337 67 23.7137C67 21.7109 66.3058 20.3782 64.9174 19.7154M50.1907 14.0265H60.8337C61.6622 13.9712 62.4873 14.1744 63.1905 14.607C63.4625 14.8291 63.6763 15.1115 63.8143 15.4308C63.9522 15.7502 64.0102 16.0971 63.9835 16.4428C64.0373 16.8156 63.9807 17.1956 63.8204 17.5377C63.6602 17.8798 63.4029 18.1698 63.0793 18.373C62.4023 18.7412 61.6265 18.8982 60.8559 18.8229H50.1907V14.0265ZM64.028 25.8615C63.3321 26.3959 62.4565 26.6549 61.5748 26.5872H50.1907V20.9998H61.5155C62.0129 20.9924 62.5097 21.0362 62.9978 21.1304C63.3514 21.1977 63.6901 21.3255 63.9984 21.5078C64.298 21.7837 64.5283 22.1238 64.671 22.5015C64.8138 22.8793 64.8651 23.2842 64.821 23.6846C64.8615 24.0782 64.8164 24.4756 64.6886 24.8508C64.5609 25.226 64.3534 25.5705 64.0799 25.8615"/>
+        <path d="M64.8062 0C64.8062 0 35.9754 10.7756 1.66016 0C1.66016 0 30.0833 14.6578 64.8062 0Z" fill="#d9954f"/>
+      </svg>
+      <a class="site" href="https://isab.ae">isab.ae</a>
+    </div>
+    <div class="intro">
+      <span class="tag">Free and open source</span>
+      <h1>UAE tax tools</h1>
+      <p>Quick answers on VAT, Corporate Tax, invoices and AML customer risk.</p>
+    </div>
+    <nav class="tabs" aria-label="Tools">
+      <a href="#vat">VAT</a>
+      <a href="#corporate-tax">Corporate Tax</a>
+      <a href="#invoice">Tax invoice</a>
+      <a href="#aml">AML risk</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:28px 40px}
+.tool[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:grid;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;text-align:center;padding:11px 8px;border-radius:9px;cursor:pointer;color:var(--soft);font-weight:600;font-size:15px}
+.seg input:checked+label{background:var(--navy);color:#fff}
+.seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.out{border-top:2px solid var(--navy)}
+@media (prefers-color-scheme:dark){.out{border-top-color:var(--acc)}}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row span{color:var(--soft)}
+.row b{font-weight:300;font-size:clamp(28px,5.5vw,52px);line-height:1;font-variant-numeric:tabular-nums;text-align:end}
+.row.hi b{color:var(--acc);font-weight:600}
+.note{font-size:14px;margin-top:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink);font-size:15px;margin:0}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--navy)}
+h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px;color:light-dark(var(--navy),#fff)}
+h3{font-size:18px;margin:22px 0 6px}
+.list{margin:8px 0 0;padding-left:20px}.list li{margin:4px 0}
+.badge{display:inline-block;font-weight:700;font-size:clamp(30px,6vw,54px);line-height:1}
+.lv-Low{color:var(--ok)}.lv-Medium{color:var(--acc)}.lv-High,.lv-Prohibited{color:var(--bad)}
+.meter{height:12px;background:var(--field);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.steps{display:grid;gap:8px;margin-top:10px}
+.steps div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 14px;border-radius:10px;background:var(--field);border:1px solid var(--line)}
+.steps div.me{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.steps b{font-variant-numeric:tabular-nums}
+.vh{position:absolute;left:-9999px}
+#trn-out{margin-top:12px;font-weight:600;min-height:1.5em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+<main class="wrap">
+
+<!-- VAT -->
+<section class="tool" id="t-vat">
+  <div class="grid">
+    <form class="ctrl" onsubmit="return false">
+      <h2>VAT calculator</h2>
+      <div><label for="amt">Amount (AED)</label><input id="amt" type="text" inputmode="decimal" value="1000" autocomplete="off"></div>
+      <div class="seg" role="radiogroup" aria-label="Is the amount exclusive or inclusive of VAT?">
+        <input type="radio" name="mode" id="m-ex" checked><label for="m-ex">Exclusive of VAT</label>
+        <input type="radio" name="mode" id="m-in"><label for="m-in">Inclusive of VAT</label>
+      </div>
+      <div><label for="cat">Type of supply</label>
+        <select id="cat"><option value="500">Standard rated (5%)</option><option value="0">Zero rated (0%)</option><option value="0e">Exempt</option><option value="0o">Out of scope</option></select></div>
+      <div><label for="trn">Check a TRN's format (optional)</label><input id="trn" type="text" inputmode="numeric" placeholder="100-1234-5670-0003" autocomplete="off"><div id="trn-out"></div></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="row"><span>Exclusive of VAT</span><b id="v-net"></b></div>
+      <div class="row hi"><span>VAT amount</span><b id="v-vat"></b></div>
+      <div class="row"><span>Inclusive of VAT</span><b id="v-gross"></b></div>
+      <p class="note" id="v-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE TAX -->
+<section class="tool" id="t-corporate-tax" hidden>
+  <div class="grid">
+    <form class="ctrl" onsubmit="return false">
+      <h2>Corporate Tax estimate</h2>
+      <div><label for="ct-ti">Taxable income (AED)</label><input id="ct-ti" type="text" inputmode="decimal" value="1000000" autocomplete="off"></div>
+      <div><label for="ct-rev">Revenue for the period (AED)</label><input id="ct-rev" type="text" inputmode="decimal" value="2500000" autocomplete="off"></div>
+      <div><label for="ct-end">Tax period ends</label><input id="ct-end" type="date" value="2027-12-31"></div>
+      <div>
+        <label class="chk"><input type="checkbox" id="ct-sbr" checked> Elect Small Business Relief</label>
+        <label class="chk"><input type="checkbox" id="ct-prev"> Revenue went over AED 3m in an earlier period</label>
+        <label class="chk"><input type="checkbox" id="ct-fz"> Qualifying Free Zone Person</label>
+        <label class="chk"><input type="checkbox" id="ct-mne"> Part of a large multinational group</label>
+      </div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="row"><span>Taxed at 0%</span><b id="ct-zero"></b></div>
+      <div class="row"><span>Taxed at 9%</span><b id="ct-nine"></b></div>
+      <div class="row hi"><span>Corporate Tax</span><b id="ct-tax"></b></div>
+      <p class="note" id="ct-note"></p>
+      <p class="note">0% on the first AED 375,000 of taxable income, 9% above it. Small Business Relief is for resident businesses with revenue up to AED 3m, for tax periods ending on or before 31 December 2029. You still register and file. Not covered: free zone qualifying income, tax losses, the minimum top-up tax for large groups.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVOICE -->
+<section class="tool" id="t-invoice" hidden>
+  <div class="grid">
+    <div class="ctrl">
+      <h2>Tax invoice checklist</h2>
+      <p style="margin:0">Tick what your invoice shows. Based on the contents of a full tax invoice under the VAT Executive Regulation.</p>
+      <div>
+        <label class="chk"><input type="checkbox" id="iv-c-buyer" checked> Customer is VAT registered</label>
+        <label class="chk"><input type="checkbox" id="iv-c-date"> Supply date differs from invoice date</label>
+        <label class="chk"><input type="checkbox" id="iv-c-disc"> There is a discount</label>
+        <label class="chk"><input type="checkbox" id="iv-c-fx"> Invoice is in a foreign currency</label>
+        <label class="chk"><input type="checkbox" id="iv-c-rc"> Reverse charge applies</label>
+      </div>
+      <h3>On the invoice</h3>
+      <div id="iv-fields"></div>
+    </div>
+    <div>
+      <div class="out" aria-live="polite">
+        <div class="row hi"><span>Missing</span><b id="iv-count"></b></div>
+        <ul class="list" id="iv-missing"></ul>
+      </div>
+      <h2 style="margin-top:32px">E-invoicing deadline</h2>
+      <p>Mandatory for B2B and B2G invoices, sent through an Accredited Service Provider (ASP) in the PINT AE format with 51 mandatory fields. B2C is out of scope for now.</p>
+      <label for="ei-rev">Annual revenue (AED)</label>
+      <input id="ei-rev" type="text" inputmode="decimal" value="5000000" autocomplete="off">
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="ei-gov"> Government entity</label>
+      <div class="steps" id="ei-steps"></div>
+      <p class="note">Dates under Ministerial Decision No. 244 of 2025 as amended. Check the Ministry of Finance for changes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AML -->
+<section class="tool" id="t-aml" hidden>
+  <div class="grid">
+    <form class="ctrl" onsubmit="return false" id="aml-form">
+      <h2>AML customer risk score</h2>
+      <p style="margin:0">For accountants, brokers, dealers and corporate service providers. Answer for one customer.</p>
+      <div id="aml-q"></div>
+      <div>
+        <label class="chk"><input type="checkbox" id="aml-pep"> Customer or owner is a politically exposed person</label>
+        <label class="chk"><input type="checkbox" id="aml-san"> Confirmed sanctions match</label>
+      </div>
+    </form>
+    <div>
+      <div class="out" aria-live="polite" style="padding-top:18px">
+        <span class="badge" id="aml-level"></span>
+        <div class="meter" aria-hidden="true"><i id="aml-bar"></i></div>
+        <p class="note" id="aml-score"></p>
+        <h3>What to do</h3>
+        <p id="aml-action" style="color:var(--ink)"></p>
+        <ul class="list" id="aml-why"></ul>
+      </div>
+      <p class="note">An illustrative model: adapt the factors and weights to your own business-wide risk assessment and your supervisor's guidance. It does not screen names; run sanctions and PEP screening separately. Score 0–5 Low, 6–11 Medium, 12+ High.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#c9d4de;padding-block:30px 36px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer b{color:#fff;font-size:16px;display:block;margin-bottom:6px}
+footer p{color:#9fb0bf;font-size:14px;margin:0 0 6px}
+footer a{color:#f1c79b}
+</style>
+<footer>
+  <div class="wrap">
+    <div>
+      <b>Look beyond your company's numbers.</b>
+      <p>iSAB is an accounting, bookkeeping, VAT, corporate tax and advisory firm for UAE businesses. Need help with a return, registration, e-invoicing or AML compliance? Talk to us.</p>
+      <p>Calculations and checklists only, not tax or legal advice. Open source under the MIT licence.</p>
+    </div>
+    <div>
+      <p><a href="https://isab.ae">isab.ae</a></p>
+      <p>info@isab.ae</p>
+      <p>+971 4 409 6813 · WhatsApp +971 50 205 8777</p>
+      <p>Level 21, Al Habtoor Business Tower, Dubai Marina, Dubai, UAE</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const on = (ids, f) => ids.forEach(i => { $(i).addEventListener('input', f); $(i).addEventListener('change', f); });
+const toFils = s => { const t = String(s).replace(/[,\s]/g,''); if (!/^\d*\.?\d*$/.test(t) || t === '' || t === '.') return null;
+  const [a,b=''] = t.split('.'); const d = (b+'000').slice(0,3); let f = Number(a||0)*100 + Number(d.slice(0,2)); if (Number(d[2]) >= 5) f += 1; return f; };
+const div = (n,d) => Math.floor((2*n + d) / (2*d));
+const fmt = f => (f/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* tabs */
+const TABS = ['vat','corporate-tax','invoice','aml'];
+function route(){ const h = location.hash.slice(1), cur = TABS.includes(h) ? h : 'vat';
+  TABS.forEach(t => { $('t-'+t).hidden = t !== cur; });
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.hash === '#'+cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
+addEventListener('hashchange', route);
+
+/* VAT */
+function vat(){ const f = toFils($('amt').value), r = parseInt($('cat').value) || 0, incl = $('m-in').checked;
+  if (f === null){ ['v-net','v-vat','v-gross'].forEach(i => $(i).textContent = '—'); $('v-note').textContent = 'Enter a number, for example 1250.50'; return; }
+  let net, v, g; if (incl){ g = f; v = div(g*r, 10000 + r); net = g - v; } else { net = f; v = div(net*r, 10000); g = net + v; }
+  $('v-net').textContent = fmt(net); $('v-vat').textContent = fmt(v); $('v-gross').textContent = fmt(g);
+  $('v-note').textContent = r === 0 ? 'No VAT is charged on this type of supply.' : incl ? 'VAT = amount inclusive of VAT × 5/105.' : 'VAT = amount exclusive of VAT × 5%. Rounded to the nearest fils.'; }
+function trn(){ const v = $('trn').value.trim(), o = $('trn-out'); if (!v){ o.textContent = ''; o.className = ''; return; }
+  const d = v.replace(/[\s-]/g,''), ok = /^\d{15}$/.test(d);
+  o.textContent = ok ? 'TRN format looks right: 15 digits. Format only, not registration.' : `Not a valid TRN format: ${/^\d+$/.test(d) ? d.length + ' digits, needs 15' : 'digits only, please'}.`;
+  o.className = ok ? 'ok' : 'bad'; }
+on(['amt','cat','m-ex','m-in'], vat); on(['trn'], trn);
+
+/* Corporate tax */
+const T = 37500000, SBR_REV = 300000000;
+function ct(){ const ti = toFils($('ct-ti').value), rev = toFils($('ct-rev').value), end = $('ct-end').value, note = [];
+  if (ti === null){ ['ct-zero','ct-nine','ct-tax'].forEach(i => $(i).textContent = '—'); $('ct-note').textContent = 'Enter taxable income.'; return; }
+  if ($('ct-sbr').checked){
+    const why = [];
+    if (rev === null) why.push('enter the revenue');
+    else if (rev > SBR_REV) why.push('revenue is above AED 3,000,000');
+    if ($('ct-prev').checked) why.push('revenue went over AED 3m in an earlier period');
+    if (!end) why.push('enter the period end date'); else if (end > '2029-12-31') why.push('the period ends after 31 December 2029');
+    if ($('ct-fz').checked) why.push('Qualifying Free Zone Persons cannot elect it');
+    if ($('ct-mne').checked) why.push('large multinational group members cannot elect it');
+    if (!why.length){ $('ct-zero').textContent = fmt(ti); $('ct-nine').textContent = fmt(0); $('ct-tax').textContent = fmt(0);
+      $('ct-note').textContent = 'Small Business Relief applies: treated as having no taxable income.'; return; }
+    note.push('Small Business Relief not available: ' + why.join('; ') + '.');
+  }
+  const nine = Math.max(0, ti - T), zero = ti - nine, tax = div(nine*9, 100);
+  $('ct-zero').textContent = fmt(zero); $('ct-nine').textContent = fmt(nine); $('ct-tax').textContent = fmt(tax);
+  $('ct-note').textContent = note.join(' ') || (nine ? '' : 'Below AED 375,000: no tax due.'); }
+on(['ct-ti','ct-rev','ct-end','ct-sbr','ct-prev','ct-fz','ct-mne'], ct);
+
+/* Invoice */
+const FIELDS = [
+ ['title','The words "Tax Invoice" clearly shown','a'],['s-name','Supplier name','a'],['s-addr','Supplier address','a'],['s-trn','Supplier TRN','a'],
+ ['b-name','Customer name','buyer'],['b-addr','Customer address','buyer'],['b-trn','Customer TRN','buyer'],
+ ['num','Sequential invoice number','a'],['date','Date of issue','a'],['sdate','Date of supply','date'],['desc','Description of goods or services','a'],
+ ['price','Unit price on each line','a'],['qty','Quantity on each line','a'],['rate','VAT rate on each line','a'],['line','Amount on each line in AED','a'],
+ ['disc','Amount of the discount','disc'],['gross','Total amount payable in AED','a'],['vat','VAT amount payable in AED','a'],['fx','Exchange rate used','fx'],
+ ['rc','Statement that the customer must account for VAT (reverse charge)','rc']];
+$('iv-fields').innerHTML = FIELDS.map(([k,l,w]) => `<label class="chk" data-w="${w}"><input type="checkbox" id="iv-${k}"> ${esc(l)}</label>`).join('');
+function inv(){ const act = {a:true, buyer:$('iv-c-buyer').checked, date:$('iv-c-date').checked, disc:$('iv-c-disc').checked, fx:$('iv-c-fx').checked, rc:$('iv-c-rc').checked};
+  const miss = [];
+  FIELDS.forEach(([k,l,w]) => { const show = act[w]; $('iv-'+k).closest('label').hidden = !show; if (show && !$('iv-'+k).checked) miss.push(l); });
+  $('iv-count').textContent = miss.length ? miss.length : 'None';
+  $('iv-missing').innerHTML = miss.length ? miss.map(m => `<li>${esc(m)}</li>`).join('') : '<li>Everything a full tax invoice needs is there.</li>'; }
+on(['iv-c-buyer','iv-c-date','iv-c-disc','iv-c-fx','iv-c-rc', ...FIELDS.map(f => 'iv-'+f[0])], inv);
+function ei(){ const rev = toFils($('ei-rev').value), gov = $('ei-gov').checked;
+  const P = [['Revenue AED 50m or more','30 Oct 2026','1 Jan 2027'],['Revenue under AED 50m','31 Mar 2027','1 Jul 2027'],['Government entities','31 Mar 2027','1 Oct 2027']];
+  const me = gov ? 2 : rev === null ? -1 : rev >= 5000000000 ? 0 : 1;
+  $('ei-steps').innerHTML = P.map(([n,a,g],i) => `<div class="${i===me?'me':''}"><span>${n}${i===me?' · you':''}<br><small>Appoint ASP by ${a}</small></span><b>Go live ${g}</b></div>`).join(''); }
+on(['ei-rev','ei-gov'], ei);
+
+/* AML */
+const Q = [
+ ['customer_type','Customer type',[['Individual',0],['Company',1],['Complex structure (layers, nominees)',3],['Trust or foundation',3]]],
+ ['ownership_clear','Beneficial owners identified?',[['Yes, fully',0],['Partly',2],['No',4]]],
+ ['country','Country risk',[['UAE or low risk',0],['Medium risk',2],['FATF increased monitoring (grey list)',3],['FATF call for action (black list)',5]]],
+ ['sector','Customer\'s business',[['Standard risk',0],['Higher risk (cash-heavy, real estate, gold, virtual assets)',3]]],
+ ['cash_use','Use of cash',[['None',0],['Some',2],['Mostly cash',4]]],
+ ['face_to_face','Met face to face or verified with UAE Pass?',[['Yes',0],['No',2]]],
+ ['source_of_funds_clear','Source of funds clear?',[['Yes',0],['Partly',2],['No',4]]],
+ ['unusual_activity','Anything unusual about the transaction?',[['No',0],['Yes',4]]]];
+$('aml-q').innerHTML = Q.map(([k,l,o]) => `<div style="margin-bottom:14px"><label for="aml-${k}">${esc(l)}</label><select id="aml-${k}">${o.map(([t,p],i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></div>`).join('');
+const ACT = {Low:'Simplified due diligence may be possible if your risk assessment allows it. Keep records and review periodically.',
+ Medium:'Standard customer due diligence: verify identity and beneficial owners, understand the purpose of the relationship, monitor ongoing.',
+ High:'Enhanced due diligence: verify source of funds and wealth, get senior management approval, monitor more often. Consider whether a suspicious transaction report is needed.',
+ Prohibited:'Do not proceed. Freeze without delay where required and report under targeted financial sanctions procedures.'};
+function aml(){ let score = 0; const why = [];
+  Q.forEach(([k,l,o]) => { const [t,p] = o[$('aml-'+k).value]; score += p; if (p) why.push(`${l.replace(/\?$/,'')}: ${t} (+${p})`); });
+  let lv = score >= 12 ? 'High' : score >= 6 ? 'Medium' : 'Low';
+  if ($('aml-pep').checked){ lv = 'High'; why.unshift('Politically exposed person: always High'); }
+  if ($('aml-country').value === '3'){ lv = 'High'; why.unshift('FATF call-for-action country: always High'); }
+  if ($('aml-san').checked){ lv = 'Prohibited'; why.unshift('Confirmed sanctions match'); }
+  $('aml-level').textContent = lv + (lv === 'Prohibited' ? '' : ' risk'); $('aml-level').className = 'badge lv-' + lv;
+  $('aml-bar').style.width = Math.min(100, score / 26 * 100) + '%';
+  $('aml-score').textContent = `Score ${score} out of 26`;
+  $('aml-action').textContent = ACT[lv];
+  $('aml-why').innerHTML = why.length ? why.map(w => `<li>${esc(w)}</li>`).join('') : '<li>No risk factors selected.</li>'; }
+on(['aml-pep','aml-san', ...Q.map(q => 'aml-'+q[0])], aml);
+
+route(); vat(); trn(); ct(); inv(); ei(); aml();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
