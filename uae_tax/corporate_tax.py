@@ -55,12 +55,16 @@ def sbr_eligible(revenue, period_end: date, *, resident=True,
 
 
 def corporate_tax(taxable_income, *, revenue=None, period_end: date = None,
-                  elect_sbr=False, **sbr_conditions) -> dict:
+                  elect_sbr=None, **sbr_conditions) -> dict:
     """Estimate Corporate Tax.
 
     taxable_income: profit after Corporate Tax adjustments (AED).
-    revenue, period_end: needed only if elect_sbr is True.
+    revenue, period_end: if both are given, Small Business Relief is tested
+    automatically (elect_sbr=None). Pass elect_sbr=False to ignore it, or True
+    to require the test.
     """
+    if elect_sbr is None:
+        elect_sbr = revenue is not None and period_end is not None
     ti = _d(taxable_income)
     out = {"taxable_income": _r(ti), "sbr_applied": False, "notes": []}
     if elect_sbr:
