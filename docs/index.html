@@ -21,7 +21,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible,.tabs a:focus-visi
 button{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 a{color:var(--acc)}
 /* when embedded in isab.ae: hide our own header bar, intro and footer */
-.embedded .bar,.embedded .intro,.embedded footer{display:none}
+.embedded .intro,.embedded footer,.embedded .bar .logo,.embedded .bar .site{display:none}
+.embedded .bar{padding-block:10px 4px;justify-content:flex-end}
 .embedded .hero{padding-top:12px;border-radius:14px 14px 0 0}
 .langbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;min-height:40px;font:600 15px Cairo,Inter,sans-serif;cursor:pointer}
 .barright{display:flex;gap:10px;align-items:center}
