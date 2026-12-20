@@ -189,7 +189,7 @@ function aml(){ let score = 0; const why = [];
   $('aml-action').textContent = ACT[lv];
   $('aml-why').innerHTML = why.length ? why.map(w => `<li>${esc(w)}</li>`).join('') : '<li>No risk factors selected.</li>'; }
 on(['aml-pep','aml-san', ...Q.map(q => 'aml-'+q[0])], aml);
-const sendH = () => { try { parent.postMessage({isabToolsHeight: document.documentElement.scrollHeight}, '*'); } catch(e){} };
+const sendH = () => { try { parent.postMessage({isabToolsHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); } catch(e){} };
 new ResizeObserver(sendH).observe(document.body);
 aml();
 }

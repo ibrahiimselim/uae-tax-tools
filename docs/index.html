@@ -284,7 +284,7 @@ on(['ei-rev','ei-gov'], ei);
 
 
 /* tell the parent page our height so the embed has no inner scrollbar */
-const sendH = () => { try { parent.postMessage({isabToolsHeight: document.documentElement.scrollHeight}, '*'); } catch(e){} };
+const sendH = () => { try { parent.postMessage({isabToolsHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); } catch(e){} };
 new ResizeObserver(sendH).observe(document.body); addEventListener('hashchange', () => setTimeout(sendH, 50));
 route(); vat(); trn(); ct(); inv(); ei();
 }
